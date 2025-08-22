@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Todos os documentos
+    match /{document=**} {
+      allow read: if request.auth != null;
+
+      // Admins acessam tudo
+      allow write: if request.auth != null &&
+                   request.auth.token.email.matches("^(4144|70029|6266)@movebuss\\.local$");
+    }
+
+    // Regras específicas para "caixas"
+    match /caixas/{caixaId} {
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null &&
+                            request.auth.token.email.matches("^(4144|70029|6266)@movebuss\\.local$");
+    }
+  }
+}

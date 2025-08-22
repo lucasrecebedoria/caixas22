@@ -1,102 +1,42 @@
 
-<!DOCTYPE html><html lang="pt-BR"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Painel • MOVE BUSS</title>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="painel.js"></script>
-<script type="module" src="recibo.js"></script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel do Caixa</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {font-family: Arial, sans-serif; background: #f8f9fa; display:flex; justify-content:center; align-items:center; height:100vh; margin:0;}
+    .painel {background:#fff; padding:30px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1); width:400px; text-align:center;}
+    h2 {margin-bottom:15px; color:#333;}
+    .info {margin-bottom:20px; font-size:16px; color:#555;}
+    #statusCaixa {font-weight:bold; font-size:18px; margin:15px 0;}
+    button {padding:12px 20px; border:none; border-radius:8px; margin:8px; font-size:15px; cursor:pointer; transition:.3s;}
+    #btnAbrir {background:#28a745; color:#fff;}
+    #btnAbrir:hover {background:#218838;}
+    #btnFechar {background:#dc3545; color:#fff;}
+    #btnFechar:hover {background:#c82333;}
+    #btnLogout {background:#6c757d; color:#fff;}
+    #btnLogout:hover {background:#5a6268;}
+  </style>
 </head>
 <body>
-  <div class="topbar">
+  <div class="painel">
+    <h2>Painel do Caixa</h2>
+    <div class="info">
+      <strong>Recebedor:</strong> <span id="recebedorMatricula">...</span>
+    </div>
+    <div id="statusCaixa">Carregando...</div>
     <div>
-      <img src="MOVE_BUSS_LOGO02.png" alt="MOVE BUSS" style="height:36px; vertical-align:middle; margin-right:10px">
-      <span id="topUser" class="badge-pill">Carregando...</span>
+      <button id="btnAbrir" onclick="abrirCaixa()" style="display:none;">Abrir Caixa</button>
+      <button id="btnFechar" onclick="fecharCaixa()" style="display:none;">Fechar Caixa</button>
     </div>
     <div>
-      <button id="btnAlterarSenha" class="btn" style="width:auto; padding:8px 12px; font-size:.9rem">Alterar senha</button>
-      <button id="btnLogout" class="btn" style="width:auto; padding:8px 12px; font-size:.9rem; margin-left:8px">Sair</button>
+      <button id="btnLogout" onclick="logout()">Sair</button>
     </div>
   </div>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="group-title">Menu</div>
-      <button class="btn" id="btnAbrir">Abertura de caixa</button>
-      <button class="btn" id="btnFechar">Fechamento de caixa</button>
-      <div class="hr"></div>
-      <div id="statusBox" class="notice">Status: <b id="statusText">Carregando...</b></div>
-    </aside>
-
-    <main class="panel">
-      <h2>Abastecimentos / Lançamentos</h2>
-      <div id="bloqueado" class="notice hidden">Abra o caixa para lançar.</div>
-      <div id="formLanc" class="">
-        <div class="row">
-          <div>
-            <label>Tipo de validador</label>
-            <select id="validador" class="input">
-              <option value="PRODATA">PRODATA</option>
-              <option value="DIGICON">DIGICON</option>
-            </select>
-          </div>
-          <div>
-            <label>Quantidade de bordos</label>
-            <input id="qtd" type="number" class="input" min="1" value="1">
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label>Prefixo (fixo 55 + 3 dígitos)</label>
-            <input id="prefixo" class="input" maxlength="3" placeholder="___">
-          </div>
-          <div>
-            <label>Valor R$ (qtd x 5)</label>
-            <input id="valor" class="input" disabled>
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label>Data do caixa</label>
-            <input id="data" class="input" type="date">
-          </div>
-          <div>
-            <label>Matrícula motorista</label>
-            <input id="matMotorista" class="input">
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label>Matrícula recebedor (fixa)</label>
-            <input id="matRecebedor" class="input" disabled>
-          </div>
-          <div class="right">
-            <button id="btnSalvar" class="btn" style="margin-top:22px">Salvar & Imprimir Recibo</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="hr"></div>
-      <h3>Sangria</h3>
-      <div class="row">
-        <div>
-          <label>Valor a ser sangrado</label>
-          <input id="sangriaValor" class="input" type="number" min="0" step="0.01">
-        </div>
-        <div>
-          <label>Motivo sangria</label>
-          <input id="sangriaMotivo" class="input">
-        </div>
-      </div>
-      <div class="right">
-        <button id="btnSolicitarSangria" class="btn" style="margin-top:8px; width:auto">Solicitar sangria (admin aprova)</button>
-      </div>
-
-      <div class="hr"></div>
-      <h3>Relatório do caixa</h3>
-      <table class="table" id="tabela">
-        <thead><tr><th>Hora</th><th>Validador</th><th>Prefixo</th><th>Qtd</th><th>Valor</th><th>Motorista</th></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </main>
-  </div>
-</body></html>
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="painel.js"></script>
+</body>
+</html>

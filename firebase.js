@@ -1,5 +1,5 @@
 
-// Firebase config + exports via CDN (compatível com GitHub Pages)
+// PADRONIZADO: Firebase v10 centralizado aqui
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
@@ -19,9 +19,9 @@ export const firebaseConfig = {
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 setPersistence(auth, browserLocalPersistence);
-
 export const db = getFirestore(app);
 
+// Reexport para módulos
 export {
   doc, setDoc, getDoc, updateDoc, addDoc, collection, serverTimestamp, onSnapshot, query, orderBy
 };
